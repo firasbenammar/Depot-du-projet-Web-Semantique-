@@ -1,0 +1,8 @@
+{
+  "/repositories": {
+    "target": "http://localhost:7200",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

@@ -1,0 +1,96 @@
+@prefix : <http://www.semanticweb.org/filmcatalog#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ─── GENRES ────────────────────────────────────────────────────
+
+:ActionGenre a :Genre ;
+    :genreName "Action" .
+
+:SciFiGenre a :Genre ;
+    :genreName "Science-Fiction" .
+
+:DramaGenre a :Genre ;
+    :genreName "Drama" .
+
+:ThrillerGenre a :Genre ;
+    :genreName "Thriller" .
+
+# ─── DIRECTORS ─────────────────────────────────────────────────
+
+:ChristopherNolan a :Director ;
+    :name "Christopher Nolan" .
+
+:RidleyScott a :Director ;
+    :name "Ridley Scott" .
+
+# ─── ACTORS ────────────────────────────────────────────────────
+
+:LeonardoDiCaprio a :Actor ;
+    :name "Leonardo DiCaprio" .
+
+:MattDamon a :Actor ;
+    :name "Matt Damon" .
+
+:CillianMurphy a :Actor ;
+    :name "Cillian Murphy" .
+
+:TomHardy a :Actor ;
+    :name "Tom Hardy" .
+
+:SigourneyWeaver a :Actor ;
+    :name "Sigourney Weaver" .
+
+# ─── MOVIES ────────────────────────────────────────────────────
+
+:Inception a :Movie ;
+    :title "Inception" ;
+    :releaseYear 2010 ;
+    :rating "8.8"^^xsd:float ;
+    :directedBy :ChristopherNolan ;
+    :hasGenre :ActionGenre ;
+    :hasGenre :SciFiGenre ;
+    :hasActor :LeonardoDiCaprio ;
+    :hasActor :TomHardy ;
+    :similarMovie :Interstellar .
+
+:Interstellar a :Movie ;
+    :title "Interstellar" ;
+    :releaseYear 2014 ;
+    :rating "8.6"^^xsd:float ;
+    :directedBy :ChristopherNolan ;
+    :hasGenre :SciFiGenre ;
+    :hasGenre :DramaGenre ;
+    :hasActor :MattDamon ;
+    :similarMovie :Inception .
+
+:TheDarkKnight a :Movie ;
+    :title "The Dark Knight" ;
+    :releaseYear 2008 ;
+    :rating "9.0"^^xsd:float ;
+    :directedBy :ChristopherNolan ;
+    :hasGenre :ActionGenre ;
+    :hasGenre :ThrillerGenre ;
+    :hasActor :CillianMurphy ;
+    :similarMovie :Inception .
+
+:Oppenheimer a :Movie ;
+    :title "Oppenheimer" ;
+    :releaseYear 2023 ;
+    :rating "8.5"^^xsd:float ;
+    :directedBy :ChristopherNolan ;
+    :hasGenre :DramaGenre ;
+    :hasGenre :ThrillerGenre ;
+    :hasActor :CillianMurphy ;
+    :hasActor :MattDamon .
+
+:Alien a :Movie ;
+    :title "Alien" ;
+    :releaseYear 1979 ;
+    :rating "8.4"^^xsd:float ;
+    :directedBy :RidleyScott ;
+    :hasGenre :SciFiGenre ;
+    :hasGenre :ThrillerGenre ;
+    :hasActor :SigourneyWeaver .

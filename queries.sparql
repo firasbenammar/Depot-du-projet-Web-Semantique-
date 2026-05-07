@@ -1,0 +1,94 @@
+PREFIX : <http://www.semanticweb.org/filmcatalog#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 1 — Lister tous les films avec leur année et note
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?year ?rating
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :releaseYear ?year ;
+           :rating ?rating .
+}
+ORDER BY DESC(?rating)
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 2 — Trouver les films d'un acteur donné (Cillian Murphy)
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?year
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :releaseYear ?year ;
+           :hasActor ?actor .
+    ?actor :name "Cillian Murphy" .
+}
+ORDER BY ?year
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 3 — Lister les films d'un genre spécifique (Science-Fiction)
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?rating
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :rating ?rating ;
+           :hasGenre ?genre .
+    ?genre :genreName "Science-Fiction" .
+}
+ORDER BY DESC(?rating)
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 4 — Trouver les films après une certaine année (2010)
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?year ?rating
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :releaseYear ?year ;
+           :rating ?rating .
+    FILTER (?year > 2010)
+}
+ORDER BY ?year
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 5 — Lister les réalisateurs et leurs films
+# ═══════════════════════════════════════════════════════════
+SELECT ?directorName ?title ?year
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :releaseYear ?year ;
+           :directedBy ?director .
+    ?director :name ?directorName .
+}
+ORDER BY ?directorName ?year
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 6 (BONUS) — Recommandation : films similaires
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?similarTitle ?similarRating
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :similarMovie ?similar .
+    ?similar :title ?similarTitle ;
+             :rating ?similarRating .
+}
+ORDER BY DESC(?similarRating)
+
+# ═══════════════════════════════════════════════════════════
+# REQUÊTE 7 (BONUS) — Films avec note > 8.5 et leur genre
+# ═══════════════════════════════════════════════════════════
+SELECT ?title ?rating ?genreName
+WHERE {
+    ?movie a :Movie ;
+           :title ?title ;
+           :rating ?rating ;
+           :hasGenre ?genre .
+    ?genre :genreName ?genreName .
+    FILTER (?rating > 8.5)
+}
+ORDER BY DESC(?rating)

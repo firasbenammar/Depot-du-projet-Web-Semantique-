@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/filmcatalog#"
+     xml:base="http://www.semanticweb.org/filmcatalog"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+
+    <owl:Ontology rdf:about="http://www.semanticweb.org/filmcatalog">
+        <rdfs:comment>Ontologie d'un catalogue de films de type Netflix</rdfs:comment>
+        <rdfs:label>Film Catalog Ontology</rdfs:label>
+    </owl:Ontology>
+
+    <!-- ─── CLASSES ─────────────────────────────────────────── -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/filmcatalog#Movie">
+        <rdfs:label>Movie</rdfs:label>
+        <rdfs:comment>Represents a film in the catalog</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/filmcatalog#Actor">
+        <rdfs:label>Actor</rdfs:label>
+        <rdfs:comment>Represents an actor who plays in a movie</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/filmcatalog#Director">
+        <rdfs:label>Director</rdfs:label>
+        <rdfs:comment>Represents the director of a movie</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://www.semanticweb.org/filmcatalog#Genre">
+        <rdfs:label>Genre</rdfs:label>
+        <rdfs:comment>Represents a film genre</rdfs:comment>
+    </owl:Class>
+
+    <!-- ─── OBJECT PROPERTIES ───────────────────────────────── -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/filmcatalog#hasActor">
+        <rdfs:label>hasActor</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/filmcatalog#Actor"/>
+        <rdfs:comment>Links a movie to its actors</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/filmcatalog#directedBy">
+        <rdfs:label>directedBy</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/filmcatalog#Director"/>
+        <rdfs:comment>Links a movie to its director</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/filmcatalog#hasGenre">
+        <rdfs:label>hasGenre</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/filmcatalog#Genre"/>
+        <rdfs:comment>Links a movie to its genre</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/filmcatalog#similarMovie">
+        <rdfs:label>similarMovie</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:comment>Links a movie to a similar movie (bonus)</rdfs:comment>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    </owl:ObjectProperty>
+
+    <!-- ─── DATA PROPERTIES ─────────────────────────────────── -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/filmcatalog#title">
+        <rdfs:label>title</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The title of the movie</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/filmcatalog#releaseYear">
+        <rdfs:label>releaseYear</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>The release year of the movie</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/filmcatalog#rating">
+        <rdfs:label>rating</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Movie"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:comment>The rating of the movie (0-10)</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/filmcatalog#name">
+        <rdfs:label>name</rdfs:label>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The name of an actor or director</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/filmcatalog#genreName">
+        <rdfs:label>genreName</rdfs:label>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/filmcatalog#Genre"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>The name of the genre</rdfs:comment>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>
